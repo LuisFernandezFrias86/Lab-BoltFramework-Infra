@@ -1,0 +1,9 @@
+C4Context
+    title Platform service context
+    Person(operator, "Platform engineer", "Operates shared services")
+    System(platform, "Internal platform", "Deploys and observes workloads")
+    System_Ext(cloud, "Cloud provider", "Managed compute and data")
+    System_Ext(identity, "Identity provider", "Workforce authentication")
+    Rel(operator, platform, "Deploys and monitors")
+    Rel(platform, cloud, "Creates resources")
+    Rel(platform, identity, "Authenticates")

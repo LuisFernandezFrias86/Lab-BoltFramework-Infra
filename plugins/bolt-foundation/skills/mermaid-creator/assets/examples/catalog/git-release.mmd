@@ -1,0 +1,13 @@
+gitGraph
+    commit id: "bootstrap"
+    branch feature
+    checkout feature
+    commit id: "add check"
+    commit id: "test policy"
+    checkout main
+    merge feature tag: "v1.0"
+    branch hotfix
+    checkout hotfix
+    commit id: "fix probe"
+    checkout main
+    merge hotfix tag: "v1.0.1"

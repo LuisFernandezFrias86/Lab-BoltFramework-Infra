@@ -1,0 +1,21 @@
+erDiagram
+    TEAM ||--o{ SERVICE : owns
+    SERVICE ||--o{ DEPLOYMENT : receives
+    ENVIRONMENT ||--o{ DEPLOYMENT : hosts
+    SERVICE {
+        string id PK
+        string name
+    }
+    TEAM {
+        string id PK
+        string name
+    }
+    ENVIRONMENT {
+        string id PK
+        string region
+    }
+    DEPLOYMENT {
+        string id PK
+        string serviceId FK
+        datetime createdAt
+    }

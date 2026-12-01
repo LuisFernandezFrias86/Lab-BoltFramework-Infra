@@ -1,0 +1,12 @@
+agentflow-beta LR
+flow responder["Incident agent"]
+  alert["Alert event"]@{ shape: input }
+  assess["Assess impact"]@{ shape: task }
+  query["metrics_query"]@{ shape: tool }
+  known["Known issue?"]@{ shape: decision }
+  runbook["Recovery runbook"]@{ shape: refdoc }
+  page["Page operator"]@{ shape: action }
+  alert --> assess --> query --> known
+  known -.- runbook
+  known --> page
+end

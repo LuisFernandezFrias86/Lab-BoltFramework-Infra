@@ -1,0 +1,14 @@
+architecture-beta
+    group edge(cloud)[Edge]
+    group platform(cloud)[Platform]
+    service user(internet)[Users]
+    service waf(server)[WAF] in edge
+    service api(server)[API] in platform
+    service queue(server)[Queue] in platform
+    service worker(server)[Worker] in platform
+    service db(database)[Database] in platform
+    user:R --> L:waf
+    waf:R --> L:api
+    api:B --> T:queue
+    queue:R --> L:worker
+    worker:B --> T:db

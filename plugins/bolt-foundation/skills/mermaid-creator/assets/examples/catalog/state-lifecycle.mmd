@@ -1,0 +1,11 @@
+stateDiagram-v2
+    [*] --> Planned
+    Planned --> Validating : pipeline starts
+    Validating --> Approved : checks pass
+    Validating --> Rejected : checks fail
+    Approved --> Deploying : approval granted
+    Deploying --> Healthy : probes pass
+    Deploying --> RollingBack : probes fail
+    RollingBack --> Rejected
+    Healthy --> [*]
+    Rejected --> [*]

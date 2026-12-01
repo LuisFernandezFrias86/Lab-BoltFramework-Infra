@@ -1,0 +1,23 @@
+classDiagram
+    direction LR
+    class Deployment {
+        +string id
+        +string version
+        +start()
+        +rollback()
+    }
+    class Release {
+        +string tag
+        +Date createdAt
+    }
+    class Environment {
+        +string name
+        +promote()
+    }
+    class Approval {
+        +string approver
+        +bool granted
+    }
+    Release "1" --> "0..*" Deployment : produces
+    Environment "1" --> "0..*" Deployment : hosts
+    Approval --> Deployment : gates

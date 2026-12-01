@@ -1,0 +1,7 @@
+railroad-ebnf-beta
+title "Deployment request"
+request = "POST" "/deploy" ;
+body = "service" ":" identifier "," "region" ":" identifier ;
+identifier = letter ( letter | digit | "-" )* ;
+letter = "a" | "b" | "c" ;
+digit = "0" | "1" | "2" ;

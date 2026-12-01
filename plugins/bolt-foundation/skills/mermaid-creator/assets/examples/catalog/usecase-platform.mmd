@@ -1,0 +1,13 @@
+usecase-beta
+direction LR
+actor Developer("Developer")
+actor Operator("Operator")
+systemBoundary Platform
+  Deploy("Deploy service")
+  Inspect("Inspect health")
+  Request("Request access")
+end
+Developer --> Deploy
+Developer --> Request
+Operator --> Inspect
+Operator --> Request

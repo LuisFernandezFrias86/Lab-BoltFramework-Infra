@@ -1,0 +1,10 @@
+eventmodeling
+tf 01 ui AccessPortal
+tf 02 cmd RequestAccess
+tf 03 evt AccessRequested
+tf 04 pcr ApprovalWorker
+tf 05 evt AccessGranted
+tf 06 rmo AccessView ->> 05
+tf 07 ui AccessPortal
+tf 08 cmd RevokeAccess
+tf 09 evt AccessRevoked

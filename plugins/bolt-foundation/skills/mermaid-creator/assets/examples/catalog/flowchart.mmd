@@ -1,0 +1,13 @@
+---
+title: Incident response
+---
+flowchart TD
+    Alert[Alert received] --> Triage{Sev 1?}
+    Triage -->|Yes| Page[Page on-call]
+    Triage -->|No| Queue[Create ticket]
+    Page --> Mitigate[Apply safe mitigation]
+    Mitigate --> Health{Service healthy?}
+    Health -->|Yes| Monitor[Monitor recovery]
+    Health -->|No| Escalate[Escalate to incident lead]
+    Monitor --> Review[Write incident review]
+    Escalate --> Review

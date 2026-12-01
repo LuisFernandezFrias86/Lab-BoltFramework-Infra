@@ -1,0 +1,10 @@
+{
+  "name": "mermaid-creator-pele-renderer",
+  "private": true,
+  "type": "module",
+  "description": "Renders Mermaid sources to SVG/PNG with Pele and the Avanade tokens of this skill.",
+  "dependencies": {
+    "pele": "1.13.0",
+    "sharp": "0.35.5"
+  }
+}

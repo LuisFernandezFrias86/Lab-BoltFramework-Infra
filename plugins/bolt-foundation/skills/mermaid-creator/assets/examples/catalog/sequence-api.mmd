@@ -1,0 +1,11 @@
+sequenceDiagram
+    actor Client
+    participant Gateway
+    participant API
+    participant Store
+    Client->>Gateway: Submit request
+    Gateway->>API: Forward identity
+    API->>Store: Read record
+    Store-->>API: Record found
+    API-->>Gateway: 200 response
+    Gateway-->>Client: Return payload

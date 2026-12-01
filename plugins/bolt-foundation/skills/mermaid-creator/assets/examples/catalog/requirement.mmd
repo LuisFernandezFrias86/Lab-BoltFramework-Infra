@@ -1,0 +1,21 @@
+requirementDiagram
+    requirement availability {
+        id: 1
+        text: Service meets monthly availability target.
+        risk: high
+        verifymethod: test
+    }
+    performanceRequirement latency {
+        id: 2
+        text: P95 latency remains below the SLO.
+        risk: medium
+        verifymethod: demonstration
+    }
+    element api {
+        type: "service"
+    }
+    element slo_test {
+        type: "test suite"
+    }
+    api - satisfies -> availability
+    slo_test - verifies -> latency

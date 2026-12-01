@@ -1,0 +1,10 @@
+gantt
+    title Monthly platform maintenance
+    dateFormat YYYY-MM-DD
+    section Prepare
+      Review advisories :done, review, 2026-11-02, 2d
+      Stage upgrade :active, stage, after review, 3d
+    section Release
+      Verify canary :canary, after stage, 2d
+      Roll out region :rollout, after canary, 2d
+      Close change :milestone, after rollout, 0d

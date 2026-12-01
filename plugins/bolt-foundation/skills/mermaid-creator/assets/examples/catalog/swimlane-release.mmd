@@ -1,0 +1,14 @@
+swimlane-beta LR
+  subgraph Engineer
+    propose[Propose change]
+    validate[Run checks]
+  end
+  subgraph Platform
+    review[Review policy]
+    deploy[Deploy canary]
+  end
+  subgraph Operations
+    observe[Check health]
+    close[Close change]
+  end
+  propose --> validate --> review --> deploy --> observe --> close

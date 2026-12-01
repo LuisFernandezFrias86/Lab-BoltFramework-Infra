@@ -1,0 +1,87 @@
+# =============================================================================
+# Bolt Framework — Active Scopes Configuration
+# Generated: 2026-12-01 11:11:48
+# =============================================================================
+# This file declares which scopes are active and records all wizard decisions.
+# Each scope injects its own constitution sections from
+#   .boltf/scopes/<scope>/memory/constitution.md
+# The work-management scope is always active (transversal).
+# =============================================================================
+
+project:
+  practice: Apps & Infra      # Practice selection (Phase 3)
+  type: full-stack       # derived from scopes
+  migration-type: brown   # green | brown
+  brownfield-source-target: legacy # legacy | src | none
+  backend-stack-template: custom # dotnet-8 | go | nodejs-nestjs | python-fastapi | custom | none
+  work-management-tool: github-projects    # Work item tracking integration (Step 1.5)
+
+  # Development Environment (Step 1.6)
+  local-orchestration: none     # docker-compose | kubernetes | podman | aspire | none
+  frontend-framework: none       # react | angular | vue | none
+  cloud-dev-environment: none  # codespaces | devcontainers | both | none
+  container-runtime: none         # docker | podman | none
+
+active-scopes:
+  - backend
+  - frontend
+  - cloud-platform
+
+# Transversal (always active, not selectable)
+transversal-scopes:
+  - work-management
+
+# ─── Wizard Decisions ───────────────────────────────────────────────────────
+# These capture every choice made during initialization so downstream agents
+# can read them without re-parsing the constitution markdown.
+
+decisions:
+  # Article X — Environments & Configuration
+  environments:
+    enabled: [dev, pre, prod]
+    auto-deploy:
+      dev: true
+      pre: true
+      prod: true
+  config-management: app-config-keyvault
+  secrets-dev: env-files
+  feature-flags: none
+
+  # Article XI — CI/CD Pipeline
+  cicd:
+    platform: github-actions
+    iac-tool: terraform
+    deploy-strategy: rolling
+    branch-strategy: github-flow
+    pipeline-stages:
+      application: [build, lint-format, unit-tests, integration-tests, architecture-tests, mutation-tests, security-scan, container-build, container-scan]
+      infrastructure: [iac-lint, iac-validation, security-scan, cost-estimation, compliance-check]
+      deployment: [deploy-dev, deploy-pre, deploy-prod]
+    thresholds:
+      unit-test-coverage: 80
+      mutation-score: 60
+
+  # Article XII — Observability
+  observability: azure-native
+  infra-monitoring: [resource-health, activity-logs, diagnostics, alerts]
+
+  # Article XVI — Security Policies
+  security:
+    vnet: true
+    private-endpoints: true
+    waf: false
+    encryption-keys: azure-managed
+    pii-handling: encryption
+    compliance: [gdpr]
+
+  # Frontend scope decisions
+  frontend:
+    design-tool: none      # penpot-local | penpot-remote | none
+
+# Base constitution articles (always present):
+#   I   — Project Scope & Type
+#   X   — Environments & Configuration
+#   XI  — CI/CD Pipeline
+#   XII — Observability
+#   XVI — Security Policies
+#   XIX — Governance
