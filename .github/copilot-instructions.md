@@ -34,9 +34,13 @@ answers your need:
 Tier 0/1 are generated from `merged-refinement.yaml` by `skill-bolt-setup-constitution` (Phase 5).
 
 <!-- BOLT:SCOPE-CARD (generated from merged-refinement.yaml — do not edit by hand) -->
-> *Scope card and `constitution.digest.md` are generated during constitution setup
-> (`skill-bolt-setup-constitution` Phase 5). Until then (fresh/template project), read the full
-> `.boltf/memory/constitution.md`.*
+
+**Active scopes:** cloud-platform
+
+- **cloud-platform:** Terraform on Azure, GitHub Actions, VM-based rehost (no containers), Azure-native observability, GitHub Flow
+
+**Naming/format:** cloud-platform — Terraform HCL in `infra/terraform/{modules,environments}` with `dev|pre|prod.tfvars`; branches `feature/<feature-slug>`; mandatory tags `Environment`, `CostCenter`, `Owner`, `Application`, `Project`.
+
 <!-- /BOLT:SCOPE-CARD -->
 
 ### Features (`specs/XXX-feature-name/`)

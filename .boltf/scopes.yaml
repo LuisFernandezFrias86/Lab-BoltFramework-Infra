@@ -10,7 +10,7 @@
 
 project:
   practice: Apps & Infra      # Practice selection (Phase 3)
-  type: full-stack       # derived from scopes
+  type: infrastructure   # derived from scopes
   migration-type: brown   # green | brown
   brownfield-source-target: legacy # legacy | src | none
   backend-stack-template: custom # dotnet-8 | go | nodejs-nestjs | python-fastapi | custom | none
@@ -23,8 +23,6 @@ project:
   container-runtime: none         # docker | podman | none
 
 active-scopes:
-  - backend
-  - frontend
   - cloud-platform
 
 # Transversal (always active, not selectable)
