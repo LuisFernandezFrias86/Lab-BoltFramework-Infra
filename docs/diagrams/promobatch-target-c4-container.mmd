@@ -1,0 +1,27 @@
+C4Container
+    title PromoBatch - Logical Target on Existing Azure Landing Zone
+
+    Person(owner, "Marketing Technology", "Service and functional acceptance")
+    Person(ops, "Operations", "Operate, monitor and recover")
+
+    System_Boundary(workload, "PromoBatch Workload Subscription / Resource Groups") {
+        Container(vm, "PromoBatch VM", "Linux on Azure VM", "Java and cron, preserving the workload")
+        ContainerDb(share, "File share", "Azure Files or approved alternative", "Only if dependency is validated")
+        Container(mon, "Observability", "Azure Monitor and Log Analytics", "Metrics, logs and alerts")
+        Container(backup, "Recovery", "Azure Backup / ASR candidate", "Policy selected after RPO/RTO approval")
+        Container(kv, "Secrets", "Azure Key Vault", "Private Endpoint, secrets and certificates")
+    }
+
+    System_Ext(lz, "Existing Landing Zone", "Subscription, VNet, routing, DNS, policy, firewall and platform operations")
+    System_Ext(onprem, "On-premises PromoBatch", "Source retained for coexistence and rollback")
+    System_Ext(fs, "FileShare01", "Legacy SMB dependency; owner and direction unknown")
+
+    Rel(owner, vm, "Accepts functional results")
+    Rel(ops, mon, "Uses alerts and runbooks")
+    Rel(vm, share, "Reads/writes if D-01 is confirmed", "SMB")
+    Rel(vm, fs, "Coexistence dependency if required", "SMB")
+    Rel(vm, onprem, "Controlled replication/parallel run", "Method TBD - Gate B1")
+    Rel(lz, vm, "Provides network, identity and policy")
+    Rel(vm, kv, "Retrieves approved secrets", "Private endpoint")
+    Rel(vm, mon, "Emits metrics and logs")
+    Rel(backup, vm, "Protects and restores")

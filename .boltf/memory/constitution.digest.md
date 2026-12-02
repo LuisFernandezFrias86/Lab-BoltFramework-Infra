@@ -112,6 +112,10 @@
 - Strategy: lift-and-shift (rehost first) in controlled waves, pilot workload first; modernisation out of scope.
 - Rules: support dependencies with evidence; do not migrate workloads with unknown owner, untested backup or
   unresolved critical dependency; every wave needs a cutover plan, Go/No-Go decision and viable rollback.
+- Evidence governance: Constitution governs TO-BE; PID/00-07 are potentially incomplete AS-IS evidence. Every
+  material claim records source, location, classification (`Confirmed`, `Reported`, `Conflicting`, `Unknown`,
+  `Simulated`) and confidence (`High`, `Medium`, `Low`, `Unknown`). Keep gaps and contradictions visible; close
+  contradictions and approval decisions only with stronger evidence or an explicit, traceable human decision.
 
 ### LOW criticality
 

@@ -881,6 +881,21 @@ az chaos experiment create \
 - Do not migrate workloads with an unknown owner, untested backup or unresolved critical dependency.
 - Every wave requires a cutover plan, a Go/No-Go decision and a viable rollback.
 
+### Section 17.4: Evidence Governance
+
+- The Constitution governs the TO-BE. The Project Initiation Document and documents 00-07 are
+  evidence of the AS-IS, potentially incomplete, and are not an architectural approval.
+- Every material claim about the AS-IS must identify its source and location, classification
+  (`Confirmed`, `Reported`, `Conflicting`, `Unknown` or `Simulated`), and confidence (`High`,
+  `Medium`, `Low` or `Unknown`).
+- Evidence from the laboratory is `Simulated`; it must not be treated as confirmed production data.
+- Gaps, assumptions and contradictions must remain visible. Agents must not silently infer or
+  complete missing information.
+- A contradiction may be closed only through stronger evidence or an explicit, traceable human
+  decision.
+- Eligibility, architecture, recovery, exception, Go/No-Go and acceptance decisions must record
+  the approver role, date, status and supporting evidence.
+
 ## Article XV: Project Structure Template (Infrastructure — Workload)
 
 ```text
@@ -932,5 +947,7 @@ only README files (no skill folders). Skills shipped by the installed plugins (f
 - **Articles Included**: 14
 - **Articles Excluded**: 3
 - **Total Reviewed**: 17
+- **Amendment**: Article XVII Section 17.4 approved by the project user in the laboratory session
+  on 2026-12-01.
 
 *Only articles with decision='include' or decision='modified' are present in this constitution.*

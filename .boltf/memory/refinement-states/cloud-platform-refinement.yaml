@@ -1015,8 +1015,8 @@ articles:
     status: refined
     content: "Source: backend-constitution.md Article XVII, adapted to infrastructure from legacy/Project Initiation Document.md"
     decision: modified
-    reason: "Brownfield on-premises to Azure lift-and-shift; template rewritten for infrastructure"
-    decided_at: "2026-12-01 11:23:06"
+    reason: "Brownfield on-premises to Azure lift-and-shift; template rewritten for infrastructure and amended with approved evidence governance"
+    decided_at: "2026-12-01 11:49:33"
     modified_content: |
       ## Article XVII: Legacy & Migration (Infrastructure)
 
@@ -1034,6 +1034,21 @@ articles:
       - Support dependencies with evidence rather than assumptions.
       - Do not migrate workloads with an unknown owner, untested backup or unresolved critical dependency.
       - Every wave requires a cutover plan, a Go/No-Go decision and a viable rollback.
+
+      ### Section 17.4: Evidence Governance
+
+      - The Constitution governs the TO-BE. The Project Initiation Document and documents 00-07 are evidence of the AS-IS, potentially incomplete, and are not an architectural approval.
+      - Every material claim about the AS-IS must identify its source and location, classification (`Confirmed`, `Reported`, `Conflicting`, `Unknown` or `Simulated`), and confidence (`High`, `Medium`, `Low` or `Unknown`).
+      - Evidence from the laboratory is `Simulated`; it must not be treated as confirmed production data.
+      - Gaps, assumptions and contradictions must remain visible. Agents must not silently infer or complete missing information.
+      - A contradiction may be closed only through stronger evidence or an explicit, traceable human decision.
+      - Eligibility, architecture, recovery, exception, Go/No-Go and acceptance decisions must record the approver role, date, status and supporting evidence.
+
+    amendment:
+      section: "17.4"
+      approved_by_role: "Project user (laboratory)"
+      approved_at: "2026-12-01 11:49:33"
+      status: approved
   - number: "PA"
     title: "Proposed Additions - Cloud Platform Gaps"
     criticality: LOW

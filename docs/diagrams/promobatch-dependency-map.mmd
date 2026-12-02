@@ -1,0 +1,28 @@
+flowchart LR
+    PB["PromoBatch<br/>Java · Linux · cron<br/>APP-04"]
+    FS["FileShare01<br/>SMB<br/>Owner: Unknown"]
+    AD["AD DS / Identity<br/>uso no confirmado"]
+    DNS["DNS<br/>resolución no inventariada"]
+    DB["Databases<br/>dependencia no demostrada"]
+    EXT["External providers<br/>no identificados"]
+    MON["Monitoring platform<br/>cobertura parcial"]
+    BAK["Backup / recovery<br/>restore no probado"]
+    OPS["Jump server / ITSM / Operations<br/>runbook incompleto"]
+
+    PB -->|"SMB · direction/port Unknown<br/>Reported · Medium"| FS
+    PB -.->|"identity · Gap"| AD
+    PB -.->|"DNS · Gap"| DNS
+    PB -.->|"database · Gap"| DB
+    PB -.->|"egress · Gap"| EXT
+    MON -->|"telemetry/alerts · Gap"| PB
+    BAK -->|"backup/restore · Reported · Low"| PB
+    OPS -->|"administration · Reported · Medium"| PB
+
+    classDef core fill:#fff3e0,stroke:#e65100,stroke-width:3px
+    classDef gap fill:#f3e5f5,stroke:#4a148c,stroke-width:2px
+    classDef auth fill:#fce4ec,stroke:#b71c1c,stroke-width:2px
+    classDef provider fill:#e1f5ff,stroke:#01579b,stroke-width:2px
+    class PB core
+    class FS,DB,EXT,MON,BAK,OPS gap
+    class AD auth
+    class DNS provider
